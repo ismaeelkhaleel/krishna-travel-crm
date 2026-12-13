@@ -176,11 +176,11 @@ describe('Krishna Travels CRM API (Local Filesystem Storage)', () => {
       .field('passengerName', 'Aarav Patel')
       .field('airlineName', 'IndiGo')
       .field('pnr', 'PNR111')
-      .field('alternativePnr', 'ALT222')
+      .field('alternativePnr', 'alt222, alt333')
       .field('travelDate', '2027-01-15')
       .field('bookingDate', '2026-12-12')
       .field('invoiceId', 'INV-1001')
-      .field('platform', 'EaseMyTrip')
+      .field('platform', 'Akbar Travels Portal')
       .field('bookingType', 'B2B')
       .field('bookedBy', 'Employee One')
       .field('bookingAmount', '12500')
@@ -191,6 +191,8 @@ describe('Krishna Travels CRM API (Local Filesystem Storage)', () => {
       .expect(201);
 
     const booking = createRes.body.booking;
+    expect(booking.platform).toBe('Akbar Travels Portal');
+    expect(booking.alternativePnr).toBe('ALT222, ALT333');
     expect(booking.attachments).toHaveLength(3);
     expect(booking.attachments[0].relativePath).toMatch(/^PNR111_Aarav_Patel_[a-f0-9]{6}\//);
     const diskPath1 = path.resolve(env.storageDir, booking.attachments[0].relativePath);
@@ -201,7 +203,7 @@ describe('Krishna Travels CRM API (Local Filesystem Storage)', () => {
     // Search by PNR, Alt PNR, Invoice ID, Agency Name, Agency Code, Mobile Number
     for (const query of [
       'pnr=PNR111',
-      'alternativePnr=ALT222',
+      'alternativePnr=ALT333',
       'invoiceId=INV-1001',
       'agencyName=Skyline',
       'agencyCode=SKY99',

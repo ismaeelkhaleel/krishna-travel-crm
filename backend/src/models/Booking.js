@@ -66,7 +66,7 @@ const bookingSchema = new mongoose.Schema(
       type: String,
       trim: true,
       uppercase: true,
-      maxlength: 30,
+      maxlength: 200,
       default: '',
     },
     travelDate: {
@@ -86,8 +86,10 @@ const bookingSchema = new mongoose.Schema(
     },
     platform: {
       type: String,
-      enum: PLATFORMS,
       required: true,
+      trim: true,
+      minlength: 1,
+      maxlength: 100,
     },
     bookingType: {
       type: String,

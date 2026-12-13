@@ -9,7 +9,6 @@ import { PdfAttachmentUploader } from '../components/PdfAttachmentUploader';
 import { LoadingSpinner } from '../components/LoadingSpinner';
 import { toDateInputValue } from '../utils/formatters';
 
-const PLATFORMS = ['EaseMyTrip', 'Airline Direct', 'Other B2B Portal', 'Other'];
 const BOOKING_TYPES = ['B2B', 'B2C'];
 
 export function BookingFormPage() {
@@ -32,7 +31,7 @@ export function BookingFormPage() {
     travelDate: '',
     bookingDate: new Date().toISOString().slice(0, 10),
     invoiceId: '',
-    platform: 'EaseMyTrip',
+    platform: '',
     bookingType: 'B2B',
     bookedBy: user?.name || '',
     bookingAmount: '',
@@ -65,7 +64,7 @@ export function BookingFormPage() {
           travelDate: toDateInputValue(b.travelDate),
           bookingDate: toDateInputValue(b.bookingDate),
           invoiceId: b.invoiceId || '',
-          platform: b.platform || 'EaseMyTrip',
+          platform: b.platform || '',
           bookingType: b.bookingType || 'B2B',
           bookedBy: b.bookedBy || '',
           bookingAmount: b.bookingAmount ?? '',
@@ -234,7 +233,7 @@ export function BookingFormPage() {
                   onChange={(e) =>
                     setForm({ ...form, alternativePnr: e.target.value.toUpperCase() })
                   }
-                  placeholder="Optional"
+                  placeholder="Optional (comma-separated, e.g. ALT111, ALT222)"
                   className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm font-mono uppercase focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
                 />
               </div>
@@ -283,18 +282,14 @@ export function BookingFormPage() {
                 <label className="block text-sm font-medium text-slate-700 mb-1">
                   Platform <span className="text-red-500">*</span>
                 </label>
-                <select
+                <input
+                  type="text"
                   required
                   value={form.platform}
                   onChange={(e) => setForm({ ...form, platform: e.target.value })}
-                  className="w-full rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
-                >
-                  {PLATFORMS.map((p) => (
-                    <option key={p} value={p}>
-                      {p}
-                    </option>
-                  ))}
-                </select>
+                  placeholder="e.g. EaseMyTrip, Airline Direct, Akbar Travels"
+                  className="w-full rounded-lg border border-slate-300 px-3 py-2 text-sm focus:border-blue-600 focus:outline-none focus:ring-1 focus:ring-blue-600"
+                />
               </div>
 
               <div>
